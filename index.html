@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>🍰 Cake </title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Cardo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* GLOBAL OVERFLOW FIX: Prevents horizontal scrolling and rogue white blocks */
+    html, body {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Mobile Viewport Fixes */
+    @media (max-width: 768px) {
+      body.index-page {
+        background-attachment: scroll !important;
+      }
+      .gallery {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      .gallery-item {
+        animation: none !important; /* Prevents mobile shift during scrolling */
+      }
+    }
+
+    /* Cotton Candy Typography Styling */
+    .candy-title {
+      font-weight: 800;
+      background: linear-gradient(45deg, #ff8cb3, #8ca6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    /* Horizontal line above stars (in header) */
+    .header-line {
+      width: 100%;
+      height: 2px;
+      background-color: #ffd1c1;
+    }
+
+    /* Pastel star border for title section */
+    .pastel-stars {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 8px 0;
+      background: transparent;
+      font-size: 20px;
+      overflow: hidden;
+    }
+
+    /* Responsive Middle Cupcakes in Header */
+    .header-cupcakes {
+      display: flex;
+      justify-content: space-evenly;
+      flex: 1;
+      font-size: clamp(2rem, 4vw, 75px) !important; 
+      gap: 10px;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    /* Whimsical idle wobble effect */
+    .header-cupcakes span {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      animation: gentleWobble 4s ease-in-out infinite alternate;
+    }
+    
+    .header-cupcakes span:nth-child(1) { animation-delay: 0s; }
+    .header-cupcakes span:nth-child(2) { animation-delay: 0.4s; }
+    .header-cupcakes span:nth-child(3) { animation-delay: 0.8s; }
+    .header-cupcakes span:nth-child(4) { animation-delay: 1.2s; }
+    .header-cupcakes span:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes gentleWobble {
+      0% { transform: rotate(-3deg) translateY(0px); }
+      100% { transform: rotate(3deg) translateY(-4px); }
+    }
+
+    .header-cupcakes span:hover {
+      transform: scale(1.3) rotate(15deg) !important;
+    }
+
+    #header {
+      display: block !important; 
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+
+    /* COTTON CANDY GALLERY EFFECTS */
+    .gallery {
+      background: transparent !important;
+      padding-top: 40px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(240, 200, 215, 0.2);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease !important;
+      position: relative;
+      animation: cakeFloat 6s ease-in-out infinite alternate;
+    }
+    
+    .col-xl-3:nth-child(odd) .gallery-item { animation-delay: 0s; }
+    .col-xl-3:nth-child(even) .gallery-item { animation-delay: 1.5s; }
+
+    @keyframes cakeFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px) scale(1.025) !important;
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(255, 182, 193, 0.7);
+      box-shadow: 0 20px 40px rgba(255, 140, 179, 0.35), 0 0 25px rgba(140, 166, 255, 0.25);
+      animation-play-state: paused; 
+    }
+
+    .gallery-item img {
+      border-radius: 10px;
+      transition: transform 0.5s ease;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item .gallery-links {
+      background: rgba(255, 240, 245, 0.8) !important;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 10px;
+      margin: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+    }
+
+    .gallery-item:hover .gallery-links {
+      opacity: 1;
+    }
+
+    .gallery-item .gallery-links a {
+      background: linear-gradient(135deg, #ff9ebb, #a0b6ff) !important;
+      color: #fff !important;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(255, 150, 180, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 2px solid #fff;
+    }
+
+    .gallery-item .gallery-links a:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px rgba(140, 166, 255, 0.5);
+    }
+
+    .gallery-item::before {
+      content: '🌸';
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 20px;
+      opacity: 0.85;
+      z-index: 10;
+    }
+    .gallery-item::after {
+      content: '✨';
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 20px;
+      opacity: 0.85;
+      z-index: 10;
+    }
+
+    #header .mobile-nav-toggle,
+    #navmenu .mobile-nav-toggle {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 28px;
+      z-index: 10000;
+      animation: flyOut 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      user-select: none;
+    }
+
+    @keyframes flyOut {
+      0% {
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--mx), var(--my)) scale(1.2) rotate(var(--mr));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page" style="background: linear-gradient(180deg, #ffffff 0%, #fff5f8 40%, #f0f4ff 100%); background-attachment: scroll;">
+
+ <header id="header" class="header sticky-top" style="background: var(--background-color, #ffffff); border-bottom: none;">
+   <div id="headerMagic" class="container-fluid position-relative d-flex align-items-center justify-content-between px-3" style="cursor: pointer; max-width: 100%;">
+
+     <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+       <img src="assets/img/Megancake.png" alt="Cake Logo">
+     </a>
+
+     <div class="header-cupcakes d-none d-lg-flex">
+       <span>🧁</span>
+       <span>🍰</span>
+       <span>🎂</span>
+       <span>🧁</span>
+       <span>🍰</span>
+     </div>
+
+     <nav id="navmenu" class="navmenu"></nav>
+
+   </div>
+
+   <div class="pastel-stars">
+     <i class="bi bi-star-fill" style="color:#ffcce7;"></i>
+     <i class="bi bi-star-fill" style="color:#d6c8ff;"></i>
+     <i class="bi bi-star-fill" style="color:#b3e5ff;"></i>
+     <i class="bi bi-star-fill" style="color:#fff5ba;"></i>
+     <i class="bi bi-star-fill" style="color:#ffcce7;"></i>
+     <i class="bi bi-star-fill" style="color:#d6c8ff;"></i>
+     <i class="bi bi-star-fill" style="color:#b3e5ff;"></i>
+     <i class="bi bi-star-fill" style="color:#fff5ba;"></i>
+   </div>
+
+   <div class="header-line"></div>
+ </header>
+
+ <main class="main">
+   <div class="heading" style="background: #ffffff; padding-top: 20px; padding-bottom: 20px; width: 100%;">
+     <div class="container-fluid px-3">
+       <div class="row justify-content-center text-center mx-0">
+         <div class="col-lg-8">
+           <h1 class="candy-title">My name is Megan Archibald.</h1>
+           <p class="mb-0 text-secondary" style="font-size: 1.1rem; max-width: 700px; margin: 0 auto; line-height: 1.6; font-family: 'Inter', sans-serif;">I'm learning cake decorating. I love to bake/decorate cakes for fun and got a cake decorating kit. This webpage is where I will showcase my cakes and track my progress at cake decorating!</p>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <section id="gallery" class="gallery section">
+     <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
+       <div class="row gy-4 justify-content-center mx-0">
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/ppflower.png" class="img-fluid" alt="Pink and purple cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/ppflower.png" data-description="First official cake order! I made this for a baby shower. " title="Pink and Purple Baby Shower Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/dinosaurcupcakes.jpeg" class="img-fluid" alt="Dinosaur Cupcakes">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/dinosaurcupcakes.jpeg" data-description="Dinosaur Cupcakes. First time utilizing chocolate candy molds." title="Dinosaur Cupcakes" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/sea.jpeg" class="img-fluid" alt="Sea Rice Crispies">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/sea.jpeg" data-description="Sea Rice Crispies. Used chocolate molds to create sea chocolate." title="Sea Rice Crispies" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/sunsetcrow.jpeg" class="img-fluid" alt="Sunset Crow Cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/sunsetcrow.jpeg" data-description="Sunset Crow Cake. Hand piped a crow to match a crow bird feeder I had decorated. Was a lot of fun." title="Sunset Crow Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/bday.png" class="img-fluid" alt="Crow Forest Cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/bday.png" data-description="Crow forest cake for my birthday. Went and saw the movie Wildwood." title="Crow Forest Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/eyecupcakes.png" class="img-fluid" alt="Eyeball Cupcakes">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/eyecupcakes.png" data-description="Made Halloween eyeball cupcakes. Did not taste the best because of the candies. They got soggy and the eyeball was strawberry flavor." title="Eyeball Cupcakes" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/golf.jpeg" class="img-fluid" alt="Golf Cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/golf.jpeg" data-description="Had a lot of fun making a golf cake. Practiced grass piping." title="Golf Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/squirrell.png" class="img-fluid" alt="Squirrel cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/squirrell.png" data-description="A squirrel cake that was requested for Father's Day!" title="Father's Day Squirrel Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/crow.png" class="img-fluid" alt="Crow cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/crow.png" data-description="My favorite cake of all time!!" title="The Crow Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/ocean.png" class="img-fluid" alt="Ocean cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/ocean.png" data-description="I made this cake for summer. An ocean cake design. " title="Ocean Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/duck.png" class="img-fluid" alt="Duck cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/duck.png" data-description="Fun practice with shaping the cake pieces. Also, piping the duck feathers." title="Duck Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/pbflower.jpeg" class="img-fluid" alt="Pink and blue flower cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/pbflower.jpeg" data-description="I made this cake in my cake decorating class. I learned about piping flowers and leaves." title="Pink & Blue Floral Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/chocflower.jpeg" class="img-fluid" alt="Chocolate flower cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/chocflower.jpeg" data-description="I made this in my cake decorating class. I learned about adding all kinds of flowers and vines for fall." title="Chocolate Floral Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/heartcake.jpeg" class="img-fluid" alt="Heart cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/heartcake.jpeg" data-description="A fun cake for Valentine's Day." title="Valentine's Heart Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/blackforest.jpeg" class="img-fluid" alt="Black forest cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/blackforest.jpeg" data-description="Black forest birthday cake with chocolate shards on the side. Was fun to pipe the whipped toppings." title="Black Forest Birthday Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/fallcupcakes.jpeg" class="img-fluid" alt="Fall cupcakes">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/fallcupcakes.jpeg" data-description="Made this in my cake decorating class. Was fun to make pumpkins for the fall." title="Harvest Fall Cupcakes" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/springcupcakes.png" class="img-fluid" alt="Spring cupcakes">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/springcupcakes.png" data-description="Bright spring cupcakes. I was practicing what I learned in my class." title="Spring Flower Cupcakes" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/Valentinesbrownie.jpeg" class="img-fluid" alt="Valentine brownies">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/Valentinesbrownie.jpeg" data-description="Brownie with a lot of frosting for piping practice." title="Valentine's Fudge Brownies" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/Cat.jpeg" class="img-fluid" alt="Cat cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/Cat.jpeg" data-description="Meow! Practicing shaping of the cakes." title="Whimsical Cat Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/Choco.jpeg" class="img-fluid" alt="Chocolate cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/Choco.jpeg" data-description="The cake I made for my birthday with whipped toppings." title="Double Chocolate Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/spacecake1.png" class="img-fluid" alt="Space cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/spacecake1.png" data-description="I got to practice mixing the frostings and creating a galaxy look. I also used some edible glitter. " title="Space Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/alien.png" class="img-fluid" alt="Alien cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/alien.png" data-description="Fun beginner cake. It was lemon flavored" title="Little Green Alien Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/flower.png" class="img-fluid" alt="Pink flower cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/flower.png" data-description="I got to practice with flower piping. Lots of fun colors." title="Pink Flower Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/isaac.png" class="img-fluid" alt="Sir Isaac Newton cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/isaac.png" data-description="Birthday cake of Sir Isaac Newton the dog." title="Sir Isaac Newton Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/dino.png" class="img-fluid" alt="Brachiosaurus cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/dino.png" data-description="A cake of a Brachiosaurus in the jungle with dinosaur fruit snack friends." title="Jurassic Brachiosaurus Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/alien2.png" class="img-fluid" alt="Alien cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/alien2.png" data-description="Another alien cake." title="Green Alien" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/eye.png" class="img-fluid" alt="Chocolate eye cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/eye.png" data-description="Chocolate cake with eyeballs!" title="Chocolate Eye Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/fathers.png" class="img-fluid" alt="Father's Day cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/fathers.png" data-description="My first cake with my cake decorating kit. A heart cake for Father's Day." title="Father's Day Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/jelly.png" class="img-fluid" alt="Jelly bean flowers cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/jelly.png" data-description="Jelly bean cake for Easter. It was lemon flavored." title="Jelly Bean Floral Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/frank.png" class="img-fluid" alt="Frankenstein cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/frank.png" data-description="Practicing making a Frankenstein face." title="Frankenstein Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/hamburger.png" class="img-fluid" alt="Hamburger cake">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/hamburger.png" data-description="Tried to make a hamburger cake. Used jam and green frosting." title="Hamburger Cake" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="col-xl-3 col-lg-4 col-md-6 col-12">
+           <div class="gallery-item h-100">
+             <img src="assets/img/gallery/monster.png" class="img-fluid" alt="Cookie Monster cupcakes">
+             <div class="gallery-links d-flex align-items-center justify-content-center">
+               <a href="assets/img/gallery/monster.png" data-description="Cookie Monster cupcakes. First time utilizing the candy eyeballs." title="Cookie Monster Cupcakes" class="glightbox preview-link">
+                 <span>View Details 🍰</span>
+               </a>
+             </div>
+           </div>
+         </div>
+
+       </div>
+     </div>
+   </section>
+ </main>
+
+ <footer id="footer" class="footer" style="background: transparent;">
+   <div class="container">
+     <div class="copyright text-center ">
+       <p>© <span>Copyright</span> <strong class="px-1 sitename">PhotoFolio</strong> <span>All Rights Reserved</span></p>
+     </div>
+     <div class="credits">
+       Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+     </div>
+   </div>
+ </footer>
+
+ <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+ <div id="preloader">
+   <div class="line"></div>
+ </div>
+
+ <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+ <script src="assets/vendor/php-email-form/validate.js"></script>
+ <script src="assets/vendor/aos/aos.js"></script>
+ <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+ <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+ <script>
+   document.addEventListener('DOMContentLoaded', () => {
+     const lightbox = GLightbox({
+       selector: '.glightbox',
+       touchNavigation: true,
+       loop: true,
+       descPosition: 'right' 
+     });
+   });
+
+   const headerMagic = document.getElementById('headerMagic');
+   const clickEmojis = ['✨', '🧁', '🍰', '💖', '🎂', '⭐', '🌈', '🥳', '🔹', '🔸', '🌟', '🍬'];
+
+   headerMagic.addEventListener('click', (e) => {
+     const rect = headerMagic.getBoundingClientRect();
+     
+     for (let i = 0; i < 45; i++) {
+       const p = document.createElement('div');
+       p.className = 'sparkle-particle';
+       p.textContent = clickEmojis[Math.floor(Math.random() * clickEmojis.length)];
+       
+       const startX = rect.left + (Math.random() * rect.width);
+       const startY = rect.top + (Math.random() * rect.height);
+       
+       p.style.left = `${startX}px`;
+       p.style.top = `${startY}px`;
+
+       const mx = (Math.random() - 0.5) * 300;
+       const my = (Math.random() - 0.5) * 300;
+       const mr = (Math.random() - 0.5) * 360;
+
+       p.style.setProperty('--mx', `${mx}px`);
+       p.style.setProperty('--my', `${my}px`);
+       p.style.setProperty('--mr', `${mr}deg`);
+
+       document.body.appendChild(p);
+
+       setTimeout(() => {
+         p.remove();
+       }, 1500);
+     }
+   });
+ </script>
+</body>
+</html>
